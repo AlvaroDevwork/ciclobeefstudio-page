@@ -22,7 +22,6 @@ test("allows customer pages and required commerce assets", async t => {
         "cart/index.html",
         "privacy/index.html",
         "terms/index.html",
-        "assets/css/cart-return.css",
         "assets/js/commerce/shopify-buy.js",
     ]);
     t.after(() => rm(root, { recursive: true, force: true }));
