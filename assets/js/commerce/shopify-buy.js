@@ -11,6 +11,8 @@ let activeSignatureCoordinator = null;
 let materialSwitchInProgress = false;
 const mountPromises = new WeakMap();
 const signatureCoordinators = new Map();
+const CART_RETURN_INTENT_KEY = "cbs.shopify.cart-return.v1";
+const CART_RETURN_INTENT_MAX_AGE_MS = 4 * 60 * 60 * 1_000;
 const SIGNATURE_MATERIALS = Object.freeze([
     Object.freeze({ label: "Signature Frame", productId: "8296598536261" }),
     Object.freeze({ label: "Signature Acrylic", productId: "8296938537029" }),
@@ -257,6 +259,30 @@ function restoreModalReturnPosition() {
     });
 }
 
+function recordCartReturnIntent(storage = globalThis.sessionStorage, now = Date.now()) {
+    try {
+        storage?.setItem(CART_RETURN_INTENT_KEY, String(now));
+    } catch {
+        // Checkout must remain usable when session storage is unavailable.
+    }
+}
+
+function consumeCartReturnIntent(
+    storage = globalThis.sessionStorage,
+    now = Date.now(),
+) {
+    try {
+        const recordedAt = Number(storage?.getItem(CART_RETURN_INTENT_KEY));
+        storage?.removeItem(CART_RETURN_INTENT_KEY);
+        return Number.isFinite(recordedAt)
+            && recordedAt > 0
+            && now >= recordedAt
+            && now - recordedAt <= CART_RETURN_INTENT_MAX_AGE_MS;
+    } catch {
+        return false;
+    }
+}
+
 function isSdkReady() {
     return Boolean(window.ShopifyBuy?.buildClient && window.ShopifyBuy?.UI);
 }
@@ -326,29 +352,15 @@ export async function getShopifyUi() {
     return uiPromise;
 }
 
-function buyButtonCheckoutStorageKey() {
-    return `${SHOPIFY_CONFIG.storefrontAccessToken}.${SHOPIFY_CONFIG.domain}.checkoutId`;
-}
-
-function readExistingCheckoutReference(storage) {
-    try {
-        const value = storage?.getItem(buyButtonCheckoutStorageKey());
-        return typeof value === "string" && value.trim().length > 0 && value.length <= 2048
-            ? value
-            : null;
-    } catch {
-        return null;
-    }
-}
-
-function waitForRestoredCart(ui, timeoutMs, pollIntervalMs) {
+function waitForExistingCart(ui, timeoutMs = 8_000, pollIntervalMs = 50) {
     const deadline = Date.now() + Math.max(0, timeoutMs);
 
     return new Promise(resolve => {
         const inspect = () => {
             const cart = ui?.components?.cart?.[0] ?? null;
+            const lineItems = cart?.model?.lineItems;
 
-            if (cart?.model || Date.now() >= deadline) {
+            if ((Array.isArray(lineItems) && lineItems.length > 0) || Date.now() >= deadline) {
                 resolve(cart);
                 return;
             }
@@ -360,37 +372,35 @@ function waitForRestoredCart(ui, timeoutMs, pollIntervalMs) {
     });
 }
 
-export async function openExistingShopifyCart({
-    storage = globalThis.localStorage,
-    documentRef = globalThis.document,
+export async function restoreShopifyCartAfterReturn({
+    product,
+    node,
+    storage = globalThis.sessionStorage,
+    now = Date.now(),
+    mountProduct = mountShopifyProduct,
     loadUi = getShopifyUi,
     timeoutMs = 8_000,
     pollIntervalMs = 50,
 } = {}) {
-    if (!readExistingCheckoutReference(storage)) {
-        return Object.freeze({ status: "missing", lineItemCount: 0 });
+    if (!consumeCartReturnIntent(storage, now)) {
+        return Object.freeze({ status: "ignored", lineItemCount: 0 });
+    }
+
+    if (!product || !node) {
+        return Object.freeze({ status: "unavailable", lineItemCount: 0 });
     }
 
     try {
+        await mountProduct(product, node);
         const ui = await loadUi();
-        let cart = ui?.components?.cart?.[0] ?? null;
-
-        if (!cart) {
-            if (!documentRef?.body || typeof ui?.createComponent !== "function") {
-                return Object.freeze({ status: "unavailable", lineItemCount: 0 });
-            }
-
-            ui.createComponent("cart", {
-                node: documentRef.body,
-                options: componentOptions(null),
-            });
-            cart = await waitForRestoredCart(ui, timeoutMs, pollIntervalMs);
-        }
-
+        const cart = await waitForExistingCart(ui, timeoutMs, pollIntervalMs);
         const lineItems = cart?.model?.lineItems;
 
         if (!Array.isArray(lineItems) || lineItems.length === 0) {
-            return Object.freeze({ status: cart?.model ? "empty" : "unavailable", lineItemCount: 0 });
+            return Object.freeze({
+                status: cart?.model ? "empty" : "unavailable",
+                lineItemCount: 0,
+            });
         }
 
         ui.openCart();
@@ -1119,9 +1129,12 @@ function componentOptions(product, signaturePresentation = null) {
         },
         cart: {
             popup: false,
-            events: usesGraphiteCommerceSurface ? {
-                afterRender: enhanceCartTypography,
-            } : {},
+            events: {
+                openCheckout: () => recordCartReturnIntent(),
+                ...(usesGraphiteCommerceSurface ? {
+                    afterRender: enhanceCartTypography,
+                } : {}),
+            },
             DOMEvents: {
                 "click .cbs-buy-cart__remove": removeCartLine,
             },
