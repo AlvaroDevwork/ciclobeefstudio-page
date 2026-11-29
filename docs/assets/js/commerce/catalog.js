@@ -422,7 +422,8 @@ export function initCommerceCatalog() {
             const root = document.documentElement;
             const previousScrollBehavior = root.style.scrollBehavior;
             root.style.scrollBehavior = "auto";
-            target.scrollIntoView({ behavior: "auto", block: "start" });
+            const targetTop = target.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: targetTop, behavior: "auto" });
             root.style.scrollBehavior = previousScrollBehavior;
         });
     }
