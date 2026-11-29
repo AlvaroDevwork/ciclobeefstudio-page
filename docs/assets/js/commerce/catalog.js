@@ -6,7 +6,11 @@ import {
     getProductByKey,
     getProductPresentation,
 } from "./products.js";
-import { getCommerceDiagnostics, mountShopifyProduct } from "./shopify-buy.js";
+import {
+    getCommerceDiagnostics,
+    mountShopifyProduct,
+    restoreShopifyCartAfterReturn,
+} from "./shopify-buy.js";
 import { initializeVariantComposerQa } from "./variant-composer.js";
 
 let catalogInitialized = false;
@@ -398,6 +402,30 @@ export function initCommerceCatalog() {
 
         mount(node);
     };
+
+    const returnMount = mounts.find(node => !node.dataset.signatureArtwork) ?? mounts[0];
+    const returnProduct = returnMount ? validateMount(returnMount) : null;
+    if (returnProduct) {
+        restoreShopifyCartAfterReturn({
+            product: returnProduct,
+            node: returnMount,
+        }).then(result => {
+            if (result.status !== "opened") {
+                return;
+            }
+
+            const target = document.getElementById("products");
+            if (!target) {
+                return;
+            }
+
+            const root = document.documentElement;
+            const previousScrollBehavior = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            target.scrollIntoView({ behavior: "auto", block: "start" });
+            root.style.scrollBehavior = previousScrollBehavior;
+        });
+    }
 
     if (!("IntersectionObserver" in window)) {
         mounts.forEach(mountCardProducts);
