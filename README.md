@@ -2,7 +2,7 @@
 
 **Transforming Culture**
 
-CicloBeef Studio is a multi-product e-commerce brand offering curated products and collections, including culturally inspired Signature Art. This repository delivers its production e-commerce storefront as a static HTML, CSS, and JavaScript site on GitHub Pages, with Shopify Buy Button product and cart interactions and Shopify-hosted checkout. It also contains local QA automation and GitHub Actions workflows for strict site validation and manually selected, SHA-pinned releases. Storefront API/CBS Cart and Meta measurement modernization remain separate development work.
+CicloBeef Studio is a multi-category, multi-product e-commerce platform delivered as a JavaScript-driven static storefront through GitHub Pages. Shopify is the commerce system of record for catalog data, product-specific options, the current cart integration, and Shopify-hosted checkout. This repository also contains local QA automation and GitHub Actions workflows for strict site validation and manually selected, SHA-pinned releases. Storefront API/CBS Cart and Meta measurement modernization remain separate development work.
 
 ## Production Website
 
@@ -12,11 +12,15 @@ https://ciclobeefstudio.com/
 
 Git tags record repository release milestones. The `package.json` version is Node/npm tooling metadata and is not used to select a deployment. Production deployment requires a manually selected commit SHA rather than a tag.
 
-## Commercial Architecture
+## Platform Overview
+
+Native browser JavaScript implements the primary storefront application logic, including catalog presentation and commerce interactions. HTML provides the semantic document shell; CSS provides responsive presentation and layout. "Static" describes how GitHub Pages delivers the built assets, not the amount of JavaScript running in the browser. This repository does not run a storefront application server, and Shopify does not host the public frontend.
+
+## Commerce Architecture
 
 ### Production
 
-The public site at [ciclobeefstudio.com](https://ciclobeefstudio.com/) is a static HTML, CSS, and JavaScript storefront delivered through GitHub Pages. Shopify is the commerce system of record for the customer-facing catalog and purchase flow. The Studio Store spans multiple product families: customers browse products, select product-specific options through the Shopify Buy Button interface, use its shared cart, and continue to Shopify-hosted checkout. The checkout presents PayPal and eligible card-payment options through PayPal; the options available to each customer are determined at checkout.
+The public site at [ciclobeefstudio.com](https://ciclobeefstudio.com/) is a JavaScript-driven static storefront delivered through GitHub Pages. Shopify is the commerce system of record for the customer-facing catalog and purchase flow. The catalog spans multiple categories and products: customers browse products, select product-specific options through the Shopify Buy Button interface, use its shared cart, and continue to Shopify-hosted checkout. The checkout presents PayPal and eligible card-payment options through PayPal; the options available to each customer are determined at checkout.
 
 Custom, trade, bulk, and special requests can be discussed directly with the studio. This enquiry path is separate from the public product and checkout flow.
 
@@ -28,26 +32,13 @@ A Shopify Storefront API (GraphQL) client, CBS Cart, and variant composer exist 
 
 The Storefront API/CBS Cart cutover, Purchase CAPI, a complete Pixel/CAPI event pipeline, and end-to-end purchase attribution are not certified as production capabilities.
 
-## Signature Art Product Formats
+## Catalog and Product Model
 
-The following dimensions apply to the relevant Signature Frame and Signature Acrylic variants; they are not universal catalog sizes. Each product's current options are determined by its Shopify product data.
-
-- 50 × 70 cm / 20 × 28 in
-- 60 × 90 cm / 24 × 36 in
-- 70 × 100 cm / 28 × 40 in
-
-## Signature Art — Collection 001 Gallery Titles
-
-Within the broader Studio Store, the Gallery presents the eight Collection 001 visual variants while grouping them under two public artwork titles:
-
-- Aereocrya Dreams — CicloBeef Signature Frame and CicloBeef Signature Acrylic, vertical and horizontal.
-- Vesperocrya Dreams — CicloBeef Signature Frame and CicloBeef Signature Acrylic, vertical and horizontal.
-
-Tablet and iPad Gallery controls are expected to remain visible and usable across the 768px to 1024px viewport range.
+The customer-facing catalog is organized into categories with multiple products. Products can have different variants and configuration choices, such as size, color, finish, or other options. Shopify product data determines which options are currently purchasable; no format or dimension applies to the entire catalog.
 
 ## Technology Stack
 
-The repository currently uses the following technologies:
+The repository currently uses the following technologies. Native JavaScript is the primary storefront application logic; HTML supplies semantic structure and CSS supplies responsive presentation.
 
 - HTML
 - CSS
@@ -70,11 +61,11 @@ The repository currently uses the following technologies:
 
 ### Production Delivery
 
-The storefront uses static HTML, CSS, and native browser JavaScript from `docs/`; it is not a single-page framework application. MkDocs builds the storefront root and documentation pages from `docs/` into `site/`, which GitHub Pages serves at the custom domain. This repository does not run a storefront application server.
+The JavaScript-driven storefront runs in the browser from static assets in `docs/`; it is not a single-page framework application. MkDocs builds the storefront root and documentation pages from `docs/` into `site/`, which GitHub Pages serves at the custom domain. JavaScript implements application behavior after delivery, while HTML and CSS provide structure and presentation.
 
 ### Build, CI, and QA
 
-Node/npm scripts synchronize vendor assets and rebuild Collection 001 frontend assets. The pull-request GitHub Actions workflow installs Python dependencies and runs a strict MkDocs build. Separate local scripts, Node tests, and Playwright suites cover commerce and page behavior; they are not part of that PR workflow, and their presence does not certify a current all-tests-passing result.
+Node/npm scripts synchronize vendor assets and rebuild frontend assets. The pull-request GitHub Actions workflow installs Python dependencies and runs a strict MkDocs build. Separate local scripts, Node tests, and Playwright suites cover commerce and page behavior; they are not part of that PR workflow, and their presence does not certify a current all-tests-passing result.
 
 ### Commerce and Measurement Boundary
 
@@ -156,7 +147,7 @@ npm run assets:build
 npm run build:frontend-assets
 ```
 
-`npm run build:frontend-assets` runs the vendor synchronization script and then rebuilds Collection 001 frontend assets.
+`npm run build:frontend-assets` runs the vendor synchronization script and then rebuilds frontend assets.
 
 ## Validation
 

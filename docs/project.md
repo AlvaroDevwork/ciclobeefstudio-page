@@ -2,15 +2,15 @@
 
 ## Current Project
 
-CicloBeef Studio is a multi-product e-commerce brand with curated products and collections. Signature Art and Collection 001 retain the studio's cultural and visual identity as one part of a broader catalog.
+CicloBeef Studio is a multi-category, multi-product e-commerce platform with curated collections and product-specific options.
 
-The customer-facing storefront at [ciclobeefstudio.com](https://ciclobeefstudio.com/) uses static HTML, CSS, and JavaScript delivered through GitHub Pages. Shopify is the commerce system of record for the current catalog, product options, shared cart, and Shopify-hosted checkout. Available payment options are determined at checkout.
+The customer-facing storefront at [ciclobeefstudio.com](https://ciclobeefstudio.com/) is a JavaScript-driven static browser application delivered through GitHub Pages. Native JavaScript implements the primary application and commerce interactions, HTML supplies semantic structure, and CSS supplies responsive presentation. "Static" refers to delivery of built assets; this repository does not run a storefront application server. Shopify is the commerce system of record for the current catalog, product options, shared cart, and Shopify-hosted checkout. Available payment options are determined at checkout.
 
 ## Customer Experience
 
-Customers browse product families in the Studio Store, choose the options available for a specific product, add items to the Shopify-backed cart, and proceed to Shopify-hosted checkout. Custom, trade, bulk, and special enquiries are a secondary path.
+Customers browse categories and products in the Studio Store, choose the options available for a specific product, add items to the Shopify-backed cart, and proceed to Shopify-hosted checkout. Custom, trade, bulk, and special enquiries are a secondary path.
 
-Product formats and variants differ by item. Signature Art dimensions do not define the entire catalog.
+Product formats and variants differ by item; no dimensions or configurations define the entire catalog.
 
 ## Engineering Scope
 

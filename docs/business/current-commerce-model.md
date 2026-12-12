@@ -6,11 +6,11 @@ This document describes the current repository-supported commercial architecture
 
 ## 2. Business Model
 
-CicloBeef Studio is a multi-product e-commerce brand offering curated products and collections. Signature Art and Collection 001 are product and editorial families within the broader store, not the whole business. The catalog includes different product types, including art, decor, faith-oriented items, seasonal items, and apparel; these examples are not an exhaustive or fixed catalog.
+CicloBeef Studio is a multi-category, multi-product e-commerce platform offering curated products and collections. The catalog is organized into customer-facing categories with multiple products per category. Category membership and product options can change without changing the platform architecture.
 
 ## 3. Customer-Facing Storefront
 
-Customers use [ciclobeefstudio.com](https://ciclobeefstudio.com/). Its frontend is static HTML, CSS, and JavaScript delivered through GitHub Pages. GitHub Pages does not provide the commerce backend, and this repository does not serve a storefront application server.
+Customers use [ciclobeefstudio.com](https://ciclobeefstudio.com/), a JavaScript-driven static storefront delivered through GitHub Pages. Native browser JavaScript implements the primary storefront application logic and interactions; HTML provides the semantic document shell, and CSS provides responsive presentation. "Static" describes delivery of built assets, not the amount of browser-side application logic. GitHub Pages does not provide the commerce backend, Shopify does not host the public frontend, and this repository does not serve a storefront application server.
 
 ## 4. Commerce Backend / System of Record
 
@@ -18,11 +18,11 @@ Shopify is the commerce system of record for product and catalog data, available
 
 ## 5. Catalog Model
 
-The Studio Store presents multiple curated product families and product types. Catalog membership can change; this business model does not assign a permanent product count. Current customer-facing product data and options take precedence over older audit snapshots.
+The Studio Store presents multiple categories and products with product-specific variants and options. Catalog membership can change; this business model does not assign a permanent product count. Current customer-facing product data and options take precedence over older audit snapshots.
 
 ## 6. Product-Specific Options
 
-Sizes, colors, finishes, configurations, plug types, quantities, and other variant choices depend on the product. Shopify product metadata determines current purchasable choices. No three-size rule applies to the whole store. The documented 50 × 70, 60 × 90, and 70 × 100 cm formats concern relevant Signature Frame and Signature Acrylic variants only.
+Sizes, colors, finishes, configurations, plug types, quantities, and other variant choices depend on the product. Shopify product metadata determines current purchasable choices. No single size or configuration rule applies to the whole store.
 
 ## 7. Customer Purchase Flow
 
