@@ -1,35 +1,19 @@
 # Project Overview
 
-## Mission
+## Current Project
 
-To connect people worldwide with history and society through premium artistic creations that combine visual excellence, research and critical reflection.
+CicloBeef Studio is a multi-product e-commerce brand with curated products and collections. Signature Art and Collection 001 retain the studio's cultural and visual identity as one part of a broader catalog.
 
-## Vision
+The customer-facing storefront at [ciclobeefstudio.com](https://ciclobeefstudio.com/) uses static HTML, CSS, and JavaScript delivered through GitHub Pages. Shopify is the commerce system of record for the current catalog, product options, shared cart, and Shopify-hosted checkout. Available payment options are determined at checkout.
 
-To build a catalog of artworks and visual narratives that can be exhibited, collected and integrated into projects led by museums, institutions, foundations and private collectors around the world.
+## Customer Experience
 
-## Objectives
+Customers browse product families in the Studio Store, choose the options available for a specific product, add items to the Shopify-backed cart, and proceed to Shopify-hosted checkout. Custom, trade, bulk, and special enquiries are a secondary path.
 
-- Offer high-quality, curated art pieces with strong historical and social content.  
-- Provide a professional and reliable experience to international clients.  
-- Document our work transparently and with academic rigor.  
-- Prepare the technical foundation to integrate automation tools (e.g. Meta Graph API) into our communication and services.
+Product formats and variants differ by item. Signature Art dimensions do not define the entire catalog.
 
-## Scope
+## Engineering Scope
 
-Ciclobeef Studio operates with an international focus:
+The repository contains the static storefront, local QA assets, documentation, and GitHub Actions validation and release workflows. Releases use a manually selected commit SHA followed by automated validation, build, and publication. Storefront API / GraphQL, CBS Cart, and Meta measurement modernization remain development work rather than the production commerce authority.
 
-- **Geographical scope:** North America, Europe, Latin America and other regions open to premium framed art and curated visual projects.  
-- **Client segments:** collectors, galleries, institutions, cultural projects and curated spaces with high visual standards.  
-- **Medium:** framed artworks, digital previews and documentation prepared for online and offline presentation.
-
-## Future Technical Integration
-
-As part of our roadmap, Ciclobeef Studio will incorporate technical layers to:
-
-- Automate communication and content distribution through Meta platforms.  
-- Provide APIs or endpoints to integrate with other systems (backends, dashboards, CRMs).  
-- Enable data-driven insights about audience response and campaign performance.
-
-This document serves as a reference point for aligning the artistic vision with the technical roadmap.
-
+For the detailed current commercial model and its source-of-truth boundaries, see [Current Commerce Model](business/current-commerce-model.md). Older Basic Landing documents record an earlier quote-led stage and are retained as history.
