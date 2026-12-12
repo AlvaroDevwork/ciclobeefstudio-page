@@ -1,7 +1,7 @@
 {
   "name": "ciclobeefstudio-page",
   "version": "1.0.0",
-  "description": "Static CicloBeef Studio storefront and documentation built with MkDocs, served on GitHub Pages, and integrated with Shopify Buy Button. Releases use a manual SHA-pinned GitHub Actions trigger with automated validation, build, and publication.",
+  "description": "JavaScript-driven static e-commerce storefront and MkDocs documentation, served on GitHub Pages with Shopify-backed commerce. Releases use a manual SHA-pinned GitHub Actions trigger with automated validation, build, and publication.",
   "directories": {
     "doc": "docs"
   },
