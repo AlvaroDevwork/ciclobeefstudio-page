@@ -1,8 +1,7 @@
 {
   "name": "ciclobeefstudio-page",
   "version": "1.0.0",
-  "description": "**CicloBeef Studio** is an international project dedicated to the creation and distribution of high-end artistic prints inspired by history, politics, and society. This repository hosts the technical documentation site for the studio, built using **MkDocs + Material** and deployed to **GitHub Pages** under a fully-automated **GitFlow + CI/CD** workflow.",
-  "main": "index.js",
+  "description": "Static CicloBeef Studio storefront and documentation built with MkDocs, served on GitHub Pages, and integrated with Shopify Buy Button. Releases use a manual SHA-pinned GitHub Actions trigger with automated validation, build, and publication.",
   "directories": {
     "doc": "docs"
   },
@@ -23,16 +22,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AlvaroHuenuqueoArias/ciclobeefstudio-page.git"
+    "url": "git+https://github.com/AlvaroDevwork/ciclobeefstudio-page.git"
   },
-  "keywords": [],
+  "keywords": ["github-pages", "mkdocs", "shopify", "javascript", "playwright", "ecommerce"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/AlvaroHuenuqueoArias/ciclobeefstudio-page/issues"
+    "url": "https://github.com/AlvaroDevwork/ciclobeefstudio-page/issues"
   },
-  "homepage": "https://github.com/AlvaroHuenuqueoArias/ciclobeefstudio-page#readme",
+  "homepage": "https://github.com/AlvaroDevwork/ciclobeefstudio-page#readme",
   "dependencies": {
     "gsap": "^3.15.0"
   },
