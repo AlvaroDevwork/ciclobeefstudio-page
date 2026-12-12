@@ -1,6 +1,6 @@
 # 📦 CHANGELOG.md
 
-All notable changes to this project are documented in this file. The format follows the conventions of [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+This file preserves selected historical release notes through `v0.5.0`. Later Git tags and commits are not covered here. The entries use a [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) style. The current deployment workflow selects an exact commit SHA rather than a tag.
 
 ---
 
