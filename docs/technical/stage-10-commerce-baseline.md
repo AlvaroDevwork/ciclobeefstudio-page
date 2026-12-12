@@ -1,5 +1,7 @@
 # Stage 10 Commerce Baseline
 
+> **Stage 10 implementation snapshot. Product counts and group structure below describe that stage and are not current catalog authority. The current repository registry is docs/assets/js/commerce/products.js; see docs/business/current-commerce-model.md for the current business model.**
+
 Stage 10A–10B preserves the v0.6.9 landing page as the responsive baseline while introducing the reusable Shopify Buy Button commerce core.
 
 ## Immutable landing contracts

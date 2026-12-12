@@ -2,7 +2,7 @@
 
 **Transforming Culture**
 
-CicloBeef Studio is a digital art and premium wall-art studio exploring history, society & culture through curated visual collections. This repository delivers its production e-commerce storefront as a static HTML, CSS, and JavaScript site on GitHub Pages, with Shopify Buy Button product and cart interactions and Shopify-hosted checkout. It also contains local QA automation and GitHub Actions workflows for strict site validation and manually selected, SHA-pinned releases. Storefront API/CBS Cart and Meta measurement modernization remain separate development work.
+CicloBeef Studio is a multi-product e-commerce brand offering curated products and collections, including culturally inspired Signature Art. This repository delivers its production e-commerce storefront as a static HTML, CSS, and JavaScript site on GitHub Pages, with Shopify Buy Button product and cart interactions and Shopify-hosted checkout. It also contains local QA automation and GitHub Actions workflows for strict site validation and manually selected, SHA-pinned releases. Storefront API/CBS Cart and Meta measurement modernization remain separate development work.
 
 ## Production Website
 
@@ -16,7 +16,7 @@ Git tags record repository release milestones. The `package.json` version is Nod
 
 ### Production
 
-The public site at [ciclobeefstudio.com](https://ciclobeefstudio.com/) is a GitHub Pages storefront. Its Studio Store presents a Shopify-backed product catalog. Customers can configure available products through the Shopify Buy Button interface, add them to its shared cart, and continue to Shopify-hosted checkout. The site presents PayPal and card payment through PayPal; the available payment options are confirmed at checkout.
+The public site at [ciclobeefstudio.com](https://ciclobeefstudio.com/) is a static HTML, CSS, and JavaScript storefront delivered through GitHub Pages. Shopify is the commerce system of record for the customer-facing catalog and purchase flow. The Studio Store spans multiple product families: customers browse products, select product-specific options through the Shopify Buy Button interface, use its shared cart, and continue to Shopify-hosted checkout. The checkout presents PayPal and eligible card-payment options through PayPal; the options available to each customer are determined at checkout.
 
 Custom, trade, bulk, and special requests can be discussed directly with the studio. This enquiry path is separate from the public product and checkout flow.
 
@@ -28,15 +28,17 @@ A Shopify Storefront API (GraphQL) client, CBS Cart, and variant composer exist 
 
 The Storefront API/CBS Cart cutover, Purchase CAPI, a complete Pixel/CAPI event pipeline, and end-to-end purchase attribution are not certified as production capabilities.
 
-## Product Sizes
+## Signature Art Product Formats
+
+The following dimensions apply to the relevant Signature Frame and Signature Acrylic variants; they are not universal catalog sizes. Each product's current options are determined by its Shopify product data.
 
 - 50 × 70 cm / 20 × 28 in
 - 60 × 90 cm / 24 × 36 in
 - 70 × 100 cm / 28 × 40 in
 
-## Collection 001 Gallery Titles
+## Signature Art — Collection 001 Gallery Titles
 
-The Gallery presents the eight Collection 001 visual variants while grouping them under two public artwork titles:
+Within the broader Studio Store, the Gallery presents the eight Collection 001 visual variants while grouping them under two public artwork titles:
 
 - Aereocrya Dreams — CicloBeef Signature Frame and CicloBeef Signature Acrylic, vertical and horizontal.
 - Vesperocrya Dreams — CicloBeef Signature Frame and CicloBeef Signature Acrylic, vertical and horizontal.

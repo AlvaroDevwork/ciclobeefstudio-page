@@ -1,5 +1,7 @@
 # Audit Findings — CicloBeef Studio Basic Landing
 
+> **Historical audit (June 2026). Readiness findings below describe the former Basic Landing stage, not current production status. See docs/business/current-commerce-model.md.**
+
 ## 1. Executive Status
 
 Status: Partially ready.

@@ -1,5 +1,7 @@
 # Implementation Backlog — CicloBeef Studio Basic Landing
 
+> **Historical stage record (June 2026). Completion estimates and instructions below describe the former Basic Landing scope, not current production commerce. See docs/business/current-commerce-model.md.**
+
 ## 1. Purpose
 
 This backlog defines the implementation stages required to complete the CicloBeef Studio Basic Landing Page at 100% according to CoreFlux Studio Pack 1 requirements.
