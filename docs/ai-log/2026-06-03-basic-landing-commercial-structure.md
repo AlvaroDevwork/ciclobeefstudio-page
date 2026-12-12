@@ -1,5 +1,7 @@
 # AI Log — Basic Landing Commercial Structure
 
+> **Historical AI log (June 2026). This records past reasoning and implementation for the Basic Landing stage; it does not define the current commerce model. See docs/business/current-commerce-model.md.**
+
 ## 1. Project
 
 CicloBeef Studio Page

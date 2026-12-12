@@ -1,5 +1,7 @@
 # CicloBeef Studio Basic Landing — Value Proposition
 
+> **Historical / superseded stage. This document records the former Basic Landing value proposition and quote-led model. It is retained as project history, not current production commerce authority. See README.md and docs/business/current-commerce-model.md.**
+
 ## 1. Purpose
 
 This document defines the official value proposition for the CicloBeef Studio Basic Landing Page.

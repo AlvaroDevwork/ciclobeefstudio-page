@@ -1,5 +1,7 @@
 # Stage 10C-R2.3 Live Product Variant Audit
 
+> **Dated Stage 10C-R2.3 product snapshot. The table records products and prices observed on 2026-10-12; it is not a live catalog authority. Current repository registry: docs/assets/js/commerce/products.js.**
+
 Audit date: 2026-10-12
 
 Storefront API: `2026-10`

@@ -1,5 +1,7 @@
 # CicloBeef Studio Basic Landing — Technical Audit Scope
 
+> **Historical / superseded stage. Present-tense scope statements below applied to the former Basic Landing stage, not today's Shopify-backed storefront. See README.md and docs/business/current-commerce-model.md.**
+
 ## 1. Purpose
 
 This document defines the technical scope for the CicloBeef Studio Basic Landing Page.
