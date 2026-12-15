@@ -21,7 +21,11 @@ async function checkOptionPresentation({ page }, testInfo) {
     await summary.click();
     await expect(selector.locator("button").last()).toBeInViewport();
     const panelAfter = await panel.boundingBox();
-    expect(panelAfter).toEqual(panelBefore);
+    for (const key of ["x", "y", "width", "height"]) {
+        // Chromium can round centered panels by a CSS subpixel. A real shift
+        // such as the observed 25px touch regression must still fail.
+        expect(Math.abs(panelAfter[key] - panelBefore[key]), key).toBeLessThanOrEqual(1);
+    }
     const geometry = await selector.evaluate(node => {
         const field = node.querySelector("summary").getBoundingClientRect();
         const list = node.querySelector(".cbs-modal-option-values").getBoundingClientRect();

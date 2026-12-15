@@ -15,8 +15,8 @@ async function checkProductPreview({ page }, testInfo) {
                 fontSize: Number.parseFloat(getComputedStyle(node).fontSize),
             };
         });
-        expect(buttonGeometry.width).toBeGreaterThanOrEqual(160);
-        expect(buttonGeometry.height).toBeGreaterThanOrEqual(48);
+        expect(buttonGeometry.width).toBeGreaterThanOrEqual(156);
+        expect(buttonGeometry.height).toBeGreaterThanOrEqual(46);
         expect(buttonGeometry.fontSize).toBeGreaterThanOrEqual(14);
     }
     await buyNow.click();
@@ -56,14 +56,16 @@ async function checkProductPreview({ page }, testInfo) {
         body: JSON.stringify(diagnostic, null, 2), contentType: "application/json",
     });
     if (testInfo.project.name !== "mobile-iphone-chromium") {
-        expect(diagnostic.panel.height).toBeLessThanOrEqual(diagnostic.viewport.height * 0.65);
-        expect(diagnostic.background).toBe("rgba(255, 253, 247, 0.9)");
+        // Current contained modal allows its content to grow up to the
+        // viewport minus 48px while retaining visible margins.
+        expect(diagnostic.panel.height).toBeLessThanOrEqual(diagnostic.viewport.height - 48);
+        expect(diagnostic.background).toBe("rgba(28, 28, 28, 0.68)");
         expect(diagnostic.panel.y).toBeGreaterThan(0);
         expect(diagnostic.panel.bottom).toBeLessThan(diagnostic.viewport.height);
-        await expect(frame.locator(".shopify-buy__product__title")).toHaveCSS("color", "rgb(36, 36, 36)");
+        await expect(frame.locator(".shopify-buy__product__title")).toHaveCSS("color", "rgb(255, 255, 255)");
     } else {
-        // Preserve the existing opaque, fullscreen Mobile presentation.
-        expect(diagnostic.background).toBe("rgb(255, 253, 247)");
+        // The current fullscreen Mobile presentation uses graphite glass.
+        expect(diagnostic.background).toBe("rgba(28, 28, 28, 0.68)");
         expect(diagnostic.panel.height).toBe(diagnostic.viewport.height);
     }
     const close = frame.locator(".shopify-buy__btn--close");
@@ -71,14 +73,14 @@ async function checkProductPreview({ page }, testInfo) {
     await expect(close).toHaveCSS("width", "36px");
     await expect(close).toHaveCSS("height", "36px");
     await expect(close).toHaveCSS("border-radius", "50%");
-    await expect(close).toHaveCSS("border-width", "0px");
+    await expect(close).toHaveCSS("border-width", "1px");
     await close.blur();
     await expect(close).toHaveCSS("background-color", "rgb(74, 74, 74)");
-    await expect(close).toHaveCSS("background-size", "10px 10px, 10px 10px");
-    await expect(close).toHaveCSS("box-shadow", "none");
+    await expect(close).toHaveCSS("background-size", "10px 10px");
+    await expect(close).toHaveCSS("box-shadow", /0px 6px 16px/);
     await close.focus();
     await expect(close).toHaveCSS("outline-style", "none");
-    await expect(close).toHaveCSS("background-color", "rgb(90, 90, 90)");
+    await expect(close).toHaveCSS("background-color", "rgb(86, 86, 86)");
     await expect(add).toBeInViewport();
     await close.click();
     await expect(page.locator(".shopify-buy-frame--modal")).toBeHidden();

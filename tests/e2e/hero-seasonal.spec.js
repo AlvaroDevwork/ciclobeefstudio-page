@@ -1,9 +1,9 @@
 const { expect, test } = require("@playwright/test");
 
 const EXPECTED_COPY = {
-    heading: "Refined Art for Modern Spaces",
-    supporting: "Curated objects with character.",
-    cta: "Explore the Collection",
+    heading: "Curated Products for Meaningful Living",
+    supporting: "Art, decor, and everyday pieces with character.",
+    cta: "Explore the Store",
 };
 
 const HERO_ASSETS = {
