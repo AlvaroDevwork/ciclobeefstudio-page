@@ -4,6 +4,10 @@ const documents = new WeakMap();
 const touchQuery = "(max-width: 1180px), (max-width: 1366px) and (hover: none) and (pointer: coarse)";
 
 const styles = `
+.shopify-buy__modal:has(.cbs-modal-option) {
+    /* Shopify's 200ms slide animation moves the panel during touch selection. */
+    animation: none !important; transform: none !important; opacity: 1 !important;
+}
 .cbs-modal-option-source { display: none !important; }
 .cbs-modal-option { width: 100%; margin: 0 0 12px; color: #1a1a1a; }
 .cbs-modal-option summary {
@@ -48,7 +52,11 @@ export function enhanceModalOptionSelectors(documentRef) {
         documents.set(documentRef, state);
         const style = documentRef.createElement("style");
         style.textContent = styles;
-        documentRef.head.append(style);
+        // Shopify can replace the iframe head after controls mount. Keep the
+        // touch styles beside the controls so its entrance animation cannot
+        // resume while a selector is being used.
+        state.style = style;
+        documentRef.body.append(style);
         media.addEventListener("change", () => enhanceModalOptionSelectors(documentRef));
         const observer = new documentRef.defaultView.MutationObserver(() => enhanceModalOptionSelectors(documentRef));
         observer.observe(documentRef.body, {
@@ -62,6 +70,8 @@ export function enhanceModalOptionSelectors(documentRef) {
             });
         });
     }
+
+    if (!state.style.isConnected) documentRef.body.append(state.style);
 
     state.controls.forEach((control, select) => {
         if (!select.isConnected || !state.media.matches) {
