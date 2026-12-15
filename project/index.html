@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Premium art inspired by history, politics and society.">
+        <meta name="description" content="JavaScript-driven, multi-category e-commerce storefront with Shopify-backed commerce.">
       
       
         <meta name="author" content="CicloBeef Studio">
@@ -297,10 +297,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#mission" class="md-nav__link">
+  <a href="#current-project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mission
+        Current Project
       
     </span>
   </a>
@@ -308,10 +308,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vision" class="md-nav__link">
+  <a href="#customer-experience" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Vision
+        Customer Experience
       
     </span>
   </a>
@@ -319,32 +319,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#objectives" class="md-nav__link">
+  <a href="#engineering-scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Objectives
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scope
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#future-technical-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Future Technical Integration
+        Engineering Scope
       
     </span>
   </a>
@@ -572,32 +550,15 @@
 
 
 <h1 id="project-overview">Project Overview<a class="headerlink" href="#project-overview" title="Permanent link">&para;</a></h1>
-<h2 id="mission">Mission<a class="headerlink" href="#mission" title="Permanent link">&para;</a></h2>
-<p>To connect people worldwide with history and society through premium artistic creations that combine visual excellence, research and critical reflection.</p>
-<h2 id="vision">Vision<a class="headerlink" href="#vision" title="Permanent link">&para;</a></h2>
-<p>To build a catalog of artworks and visual narratives that can be exhibited, collected and integrated into projects led by museums, institutions, foundations and private collectors around the world.</p>
-<h2 id="objectives">Objectives<a class="headerlink" href="#objectives" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Offer high-quality, curated art pieces with strong historical and social content.  </li>
-<li>Provide a professional and reliable experience to international clients.  </li>
-<li>Document our work transparently and with academic rigor.  </li>
-<li>Prepare the technical foundation to integrate automation tools (e.g. Meta Graph API) into our communication and services.</li>
-</ul>
-<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
-<p>Ciclobeef Studio operates with an international focus:</p>
-<ul>
-<li><strong>Geographical scope:</strong> North America, Europe, Latin America and other regions open to premium framed art and curated visual projects.  </li>
-<li><strong>Client segments:</strong> collectors, galleries, institutions, cultural projects and curated spaces with high visual standards.  </li>
-<li><strong>Medium:</strong> framed artworks, digital previews and documentation prepared for online and offline presentation.</li>
-</ul>
-<h2 id="future-technical-integration">Future Technical Integration<a class="headerlink" href="#future-technical-integration" title="Permanent link">&para;</a></h2>
-<p>As part of our roadmap, Ciclobeef Studio will incorporate technical layers to:</p>
-<ul>
-<li>Automate communication and content distribution through Meta platforms.  </li>
-<li>Provide APIs or endpoints to integrate with other systems (backends, dashboards, CRMs).  </li>
-<li>Enable data-driven insights about audience response and campaign performance.</li>
-</ul>
-<p>This document serves as a reference point for aligning the artistic vision with the technical roadmap.</p>
+<h2 id="current-project">Current Project<a class="headerlink" href="#current-project" title="Permanent link">&para;</a></h2>
+<p>CicloBeef Studio is a multi-category, multi-product e-commerce platform with curated collections and product-specific options.</p>
+<p>The customer-facing storefront at <a href="https://ciclobeefstudio.com/">ciclobeefstudio.com</a> is a JavaScript-driven static browser application delivered through GitHub Pages. Native JavaScript implements the primary application and commerce interactions, HTML supplies semantic structure, and CSS supplies responsive presentation. "Static" refers to delivery of built assets; this repository does not run a storefront application server. Shopify is the commerce system of record for the current catalog, product options, shared cart, and Shopify-hosted checkout. Available payment options are determined at checkout.</p>
+<h2 id="customer-experience">Customer Experience<a class="headerlink" href="#customer-experience" title="Permanent link">&para;</a></h2>
+<p>Customers browse categories and products in the Studio Store, choose the options available for a specific product, add items to the Shopify-backed cart, and proceed to Shopify-hosted checkout. Custom, trade, bulk, and special enquiries are a secondary path.</p>
+<p>Product formats and variants differ by item; no dimensions or configurations define the entire catalog.</p>
+<h2 id="engineering-scope">Engineering Scope<a class="headerlink" href="#engineering-scope" title="Permanent link">&para;</a></h2>
+<p>The repository contains the static storefront, local QA assets, documentation, and GitHub Actions validation and release workflows. Releases use a manually selected commit SHA followed by automated validation, build, and publication. Storefront API / GraphQL, CBS Cart, and Meta measurement modernization remain development work rather than the production commerce authority.</p>
+<p>For the detailed current commercial model and its source-of-truth boundaries, see <a href="../business/current-commerce-model/">Current Commerce Model</a>. Older Basic Landing documents record an earlier quote-led stage and are retained as history.</p>
 
 
 
