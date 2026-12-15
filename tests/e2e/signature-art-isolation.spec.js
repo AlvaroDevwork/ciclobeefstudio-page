@@ -19,6 +19,19 @@ function optionValues(select) {
     return select.locator("option").allTextContents();
 }
 
+async function chooseOption(modal, name, value, touch) {
+    const select = modal.locator(`select[name="${name}"]`);
+    if (!touch) {
+        await select.selectOption(value);
+        return;
+    }
+    const control = modal.locator(".shopify-buy__option-select")
+        .filter({ has: select });
+    await control.locator(".cbs-modal-option summary").click();
+    await control.locator(".cbs-modal-option-values").getByRole("button", { name: value, exact: true }).click();
+    await expect(select).toHaveValue(value);
+}
+
 async function activeContext(page, artwork) {
     return page.evaluate(name => (
         window.CBSCommerce.getDiagnostics().signatureCoordinators.find(context => context.artwork === name)
@@ -114,14 +127,16 @@ async function expectContext(page, modal, artwork, material, orientation, size) 
     return context.variantId;
 }
 
-test("Signature Material coordinator resolves the real 24-variant matrix and isolates state", async ({ page }, testInfo) => {
+for (const selectedArtwork of ARTWORKS) {
+test(`Signature Material coordinator resolves ${selectedArtwork.name} variants and isolates state`, async ({ page }, testInfo) => {
+    const touch = testInfo.project.name !== "desktop-chromium";
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.locator("#products").scrollIntoViewIfNeeded();
     await page.locator('[data-store-tab="signature-art"]').click();
 
     const resolvedVariants = new Set();
 
-    for (const artwork of ARTWORKS) {
+    for (const artwork of [selectedArtwork]) {
         const card = page.locator(`.cbs-product-card:has([data-signature-artwork="${artwork.name}"])`);
         await expect(card).toHaveCount(1);
         await card.scrollIntoViewIfNeeded();
@@ -139,22 +154,28 @@ test("Signature Material coordinator resolves the real 24-variant matrix and iso
         const orientation = modal.locator('select[name="Orientation"]');
         const size = modal.locator('select[name="Size"]');
         const artworkSelect = modal.locator('select[name="Artwork"]');
-        await expect(material).toBeVisible({ timeout: 40_000 });
+        if (touch) {
+            await expect(material).toBeHidden();
+            await expect(modal.locator(".shopify-buy__option-select")
+                .filter({ has: material }).locator(".cbs-modal-option summary")).toBeVisible();
+        } else {
+            await expect(material).toBeVisible({ timeout: 40_000 });
+        }
         expect(await optionValues(material)).toEqual(MATERIALS.map(item => item.label));
         expect(await optionValues(orientation)).toEqual(ORIENTATIONS);
         expect(await optionValues(size)).toEqual(SIZES);
         expect(await optionValues(artworkSelect)).toEqual([artwork.name]);
 
-        await orientation.selectOption("Horizontal");
-        await size.selectOption({ label: SIZES[1] });
-        await material.selectOption("Signature Acrylic");
+        await chooseOption(modal, "Orientation", "Horizontal", touch);
+        await chooseOption(modal, "Size", SIZES[1], touch);
+        await chooseOption(modal, "Material", "Signature Acrylic", touch);
         await expect(modal.locator('select[name="Material"]')).toHaveValue("Signature Acrylic");
         await expect(modal.locator('select[name="Orientation"]')).toHaveValue("Horizontal");
         await expect(modal.locator('select[name="Size"]')).toHaveValue(SIZES[1]);
         await expectContext(page, modal, artwork, MATERIALS[1], "Horizontal", SIZES[1]);
         await expectSinglePublicCta(card);
 
-        await modal.locator('select[name="Material"]').selectOption("Signature Frame");
+        await chooseOption(modal, "Material", "Signature Frame", touch);
         await expect(modal.locator('select[name="Material"]')).toHaveValue("Signature Frame");
         await expect(modal.locator('select[name="Orientation"]')).toHaveValue("Horizontal");
         await expect(modal.locator('select[name="Size"]')).toHaveValue(SIZES[1]);
@@ -163,15 +184,15 @@ test("Signature Material coordinator resolves the real 24-variant matrix and iso
 
         for (const materialContext of MATERIALS) {
             if (await modal.locator('select[name="Material"]').inputValue() !== materialContext.label) {
-                await modal.locator('select[name="Material"]').selectOption(materialContext.label);
+                await chooseOption(modal, "Material", materialContext.label, touch);
                 await expect(modal.locator('select[name="Material"]')).toHaveValue(materialContext.label);
             }
 
             for (const orientationValue of ORIENTATIONS) {
-                await modal.locator('select[name="Orientation"]').selectOption(orientationValue);
+                await chooseOption(modal, "Orientation", orientationValue, touch);
 
                 for (const sizeValue of SIZES) {
-                    await modal.locator('select[name="Size"]').selectOption({ label: sizeValue });
+                    await chooseOption(modal, "Size", sizeValue, touch);
                     const variantId = await expectContext(
                         page,
                         modal,
@@ -191,8 +212,12 @@ test("Signature Material coordinator resolves the real 24-variant matrix and iso
         await expectSinglePublicCta(card);
 
         await buyNow.click();
-        await expect(modal.locator('select[name="Material"]')).toBeVisible({ timeout: 40_000 });
-        await modal.locator('select[name="Material"]').selectOption("Signature Acrylic");
+        if (touch) {
+            await expect(modal.locator('.cbs-modal-option summary').first()).toBeVisible({ timeout: 40_000 });
+        } else {
+            await expect(modal.locator('select[name="Material"]')).toBeVisible({ timeout: 40_000 });
+        }
+        await chooseOption(modal, "Material", "Signature Acrylic", touch);
         await expect(modal.locator('select[name="Material"]')).toHaveValue("Signature Acrylic");
         await modal.locator(".shopify-buy__btn--close").click();
         await expect(page.locator(".shopify-buy-frame--modal")).toBeHidden();
@@ -205,11 +230,15 @@ test("Signature Material coordinator resolves the real 24-variant matrix and iso
         await expectSinglePublicCta(card);
     }
 
-    expect(resolvedVariants.size).toBe(24);
+    // Each artwork owns 2 materials × 2 orientations × 3 sizes. Separate
+    // cases keep the full 24-variant matrix without a shared 120s deadline.
+    expect(resolvedVariants.size).toBe(12);
     const diagnostics = await page.evaluate(() => window.CBSCommerce.getDiagnostics());
     expect(diagnostics.uiCount).toBe(1);
     expect(diagnostics.cartRuntimeCount).toBe(1);
-    expect(diagnostics.signatureCoordinatorCount).toBe(2);
+    // Touch viewports lazily mount the selected artwork. Its two material
+    // components must be present; the other artwork may remain unmounted.
+    expect(diagnostics.signatureCoordinators.find(context => context.artwork === selectedArtwork.name)?.componentCount).toBe(2);
     expect(diagnostics.signatureCoordinators.every(context => context.componentCount === 2)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 
@@ -217,6 +246,7 @@ test("Signature Material coordinator resolves the real 24-variant matrix and iso
     await page.screenshot({ path: screenshot });
     await testInfo.attach("signature-art-isolation", { path: screenshot, contentType: "image/png" });
 });
+}
 
 test("Frame and Acrylic add through the singleton public Buy Button cart", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop-chromium", "Shared-cart invariant needs one runtime proof.");

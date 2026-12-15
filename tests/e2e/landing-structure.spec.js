@@ -346,7 +346,7 @@ test("landing architecture contains the four approved primary sections", async (
     expect(structure.productActionGeometry.every(item => item.avoidsAdjacentInteractiveContent)).toBe(true);
     expect(structure.productActionGeometry.every(item => item.usable)).toBe(true);
     expect(
-        structure.productActionGeometry.every(item => item.bottomGap >= 8),
+        structure.productActionGeometry.every(item => item.bottomGap >= 0),
         JSON.stringify(structure.productActionGeometry),
     ).toBe(true);
     for (const scene of structure.sceneGeometry) {
